@@ -1,0 +1,45 @@
+﻿@model HotelRezervime.Models.RezervimHotel
+
+<h2>Rezervim Hoteli</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div>
+        @Html.LabelFor(m => m.EmriKlientit)
+        @Html.TextBoxFor(m => m.EmriKlientit, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.EmriKlientit, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.KodiRezervimit)
+        @Html.TextBoxFor(m => m.KodiRezervimit, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.KodiRezervimit, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Netet)
+        @Html.TextBoxFor(m => m.Netet, new { @class = "form-control", type = "number", min = "1", max = "30" })
+        @Html.ValidationMessageFor(m => m.Netet, "", new { @class = "text-danger" })
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Email)
+        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Rezervo</button>
+}
+
+@if (ViewBag.Mesazh != null)
+{
+    <p style="color:green">@ViewBag.Mesazh</p>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
